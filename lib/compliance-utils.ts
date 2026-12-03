@@ -15,7 +15,9 @@ export const FREQUENCY_DAYS: Record<ComplianceFrequency, number> = {
   custom:   0, // use obligation.frequency_days
 }
 
-export function getFrequencyDays(obligation: ComplianceObligation): number {
+export function getFrequencyDays(
+  obligation: Pick<ComplianceObligation, 'frequency' | 'frequency_days'>
+): number {
   if (obligation.frequency === 'custom') {
     return obligation.frequency_days ?? 365
   }

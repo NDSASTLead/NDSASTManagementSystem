@@ -52,7 +52,7 @@ export default function LoginForm({ passwordReset = false }: { passwordReset?: b
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not reach the local sign-in service. Check the Supabase URL and try again.')
+      setError(err instanceof Error ? err.message : 'Could not reach the sign-in service. Please try again.')
     } finally {
       setLoading(false)
     }

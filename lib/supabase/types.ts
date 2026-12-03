@@ -16,6 +16,8 @@ export type ComplianceFrequency =
   | 'daily' | 'weekly' | 'monthly' | 'quarterly'
   | 'biannual' | 'annual' | '5_yearly' | 'custom'
 
+export type MaintenanceFrequency = ComplianceFrequency | 'one_off'
+
 export type RAGStatus = 'red' | 'amber' | 'green' | 'unknown'
 
 export interface Profile {
@@ -224,8 +226,9 @@ export interface MaintenanceTemplate {
   priority: Priority
   is_compliance: boolean
   legislation_ref: string | null
-  frequency: ComplianceFrequency
+  frequency: MaintenanceFrequency
   frequency_days: number | null
+  target_due_date: string | null
   notice_days: number
   assign_to_role: Role | null
   compliance_obligation_id: string | null

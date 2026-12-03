@@ -37,13 +37,13 @@ export default async function SchedulesPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Schedules</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Create and manage recurring maintenance templates. Active templates generate tasks ahead of their due dates.
+            Create and manage recurring maintenance and one-off planned jobs. Active schedules automatically create tasks ahead of their due dates.
           </p>
         </div>
       </header>
 
       <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-        Editing a schedule changes future generated tasks. Tasks that have already been created remain in the task list.
+        Editing a schedule changes future generated tasks. One-off planned jobs deactivate automatically once their task is created, and tasks already created remain in the task list.
       </div>
 
       <MaintenanceTemplatesManager sites={sitesWithTemplates} categories={categories} />

@@ -1,0 +1,2 @@
+# Exclude local Docker / self-hosted Supabase development stack from Vercel uploads
+docker/
