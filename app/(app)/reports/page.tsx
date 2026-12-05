@@ -6,9 +6,11 @@ import { getCurrentProfile } from '@/lib/supabase/helpers'
 import { createClient } from '@/lib/supabase/server'
 import { RAGBadge } from '@/components/compliance/RAGBadge'
 import { CATEGORY_LABELS, formatDueLabel } from '@/lib/compliance-utils'
+import { canExport } from '@/lib/exports/csv'
+import { ReportsExportPanel } from '@/components/reports/ReportsExportPanel'
 import type { ComplianceObligationWithStatus, Priority, RAGStatus, Site } from '@/lib/supabase/types'
 
-const REPORT_ROLES = ['ast_member', 'ast_lead', 'trustee']
+const REPORT_ROLES = ['safety_officer', 'ast_member', 'ast_lead', 'trustee']
 const PRIORITIES: Priority[] = ['critical', 'high', 'medium', 'low']
 
 const RAG_STYLES: Record<RAGStatus, { card: string; label: string }> = {
@@ -112,10 +114,15 @@ export default async function ReportsPage() {
           <BarChart3 className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Trustee reports</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Trustee &amp; Safety reports</h1>
           <p className="mt-1 text-sm text-gray-500">Property health, compliance status, and maintenance activity across active sites.</p>
+          <p className="hidden print:block mt-1 text-xs text-gray-500">
+            Generated {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </p>
         </div>
       </header>
+
+      {canExport(profile.role) && <ReportsExportPanel sites={sites} />}
 
       <section aria-labelledby="site-health-heading" className="space-y-3">
         <div className="flex items-center gap-2">

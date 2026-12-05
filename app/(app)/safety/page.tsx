@@ -6,6 +6,8 @@ import { AlertTriangle, BookOpen, Clock } from 'lucide-react'
 import { PriorityBadge } from '@/components/shared/PriorityBadge'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { Avatar } from '@/components/shared/Avatar'
+import { ExportActions } from '@/components/reports/ExportActions'
+import { canExport } from '@/lib/exports/csv'
 import type { TaskWithRelations } from '@/lib/supabase/types'
 import { getDisplayName } from '@/lib/utils'
 
@@ -131,9 +133,14 @@ export default async function SafetyPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Safety Overview</h1>
-        <p className="text-sm text-gray-500 mt-1">High priority issues and legislation-referenced tasks across all sites.</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Safety Overview</h1>
+          <p className="text-sm text-gray-500 mt-1">High priority issues and legislation-referenced tasks across all sites.</p>
+        </div>
+        {canExport(profile.role) && (
+          <ExportActions csvHref="/api/exports/tasks?scope=safety" csvLabel="Export Safety CSV" />
+        )}
       </div>
 
       {/* Stats */}

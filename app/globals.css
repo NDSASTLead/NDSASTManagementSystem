@@ -122,3 +122,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  tr, section {
+    break-inside: avoid;
+  }
+}

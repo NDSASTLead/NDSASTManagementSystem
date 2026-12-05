@@ -35,7 +35,7 @@ export function Sidebar({ role, displayName, picturePath }: SidebarProps) {
     { href: '/safety',      label: 'Safety',            icon: AlertTriangle,   roles: ['safety_officer', 'ast_member', 'ast_lead', 'trustee'] },
     { href: '/compliance',  label: 'Compliance',        icon: ShieldCheck,     roles: ['responsible_person', 'safety_officer', 'ast_member', 'ast_lead', 'trustee'] },
     { href: '/schedules',   label: 'Schedules',         icon: CalendarClock,   roles: ['ast_lead'] },
-    { href: '/reports',     label: 'Reports',           icon: BarChart3,       roles: ['ast_member', 'ast_lead', 'trustee'] },
+    { href: '/reports',     label: 'Reports',           icon: BarChart3,       roles: ['safety_officer', 'ast_member', 'ast_lead', 'trustee'] },
     { href: '/admin/users', label: 'People',            icon: Users,           roles: ['ast_lead'] },
     { href: '/settings',    label: 'Settings',          icon: Settings,        roles: ['volunteer', 'responsible_person', 'safety_officer', 'ast_member', 'ast_lead', 'trustee'] },
     { href: '/help',        label: 'How it works',      icon: HelpCircle,      roles: ['volunteer', 'responsible_person', 'safety_officer', 'ast_member', 'ast_lead', 'trustee'] },
@@ -52,7 +52,7 @@ export function Sidebar({ role, displayName, picturePath }: SidebarProps) {
   }
 
   return (
-    <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-gray-900 text-white overflow-hidden">
+    <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-gray-900 text-white overflow-hidden print:hidden">
       <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-700">
         <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
           <span className="text-white font-bold text-sm">N</span>

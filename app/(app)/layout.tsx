@@ -35,7 +35,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <PageTitleProvider>
-      <div className="flex min-h-screen bg-gray-50">
+      <div className="flex min-h-screen bg-gray-50 print:block print:bg-white">
         <Sidebar role={profile.role} displayName={displayName} picturePath={profile.profile_picture_path} />
 
         <main className="flex-1 flex flex-col min-w-0">
@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
           {shouldShowProfilePrompt(profile, user.last_sign_in_at) && <ProfilePromptBanner />}
 
-          <div className="flex-1 p-4 md:p-8 pb-24 md:pb-8">
+          <div className="flex-1 p-4 md:p-8 pb-24 md:pb-8 print:p-0">
             {children}
           </div>
         </main>

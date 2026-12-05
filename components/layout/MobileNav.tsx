@@ -22,7 +22,7 @@ export function MobileNav({ role }: MobileNavProps) {
     ...(['safety_officer', 'ast_member', 'ast_lead', 'trustee'].includes(role)
       ? [{ href: '/safety', label: 'Safety', icon: AlertTriangle }]
       : []),
-    ...(['ast_member', 'ast_lead', 'trustee'].includes(role)
+    ...(['safety_officer', 'ast_member', 'ast_lead', 'trustee'].includes(role)
       ? [{ href: '/reports', label: 'Reports', icon: BarChart3 }]
       : []),
     ...(['responsible_person', 'safety_officer', 'ast_member', 'ast_lead', 'trustee'].includes(role)
@@ -45,7 +45,7 @@ export function MobileNav({ role }: MobileNavProps) {
   }
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden print:hidden">
       <div className="flex">
         {baseLinks.map(({ href, label, icon: Icon }) => {
           const active = isActive(href)

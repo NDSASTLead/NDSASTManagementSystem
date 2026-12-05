@@ -7,6 +7,8 @@ import { getProfileResponsibilities } from '@/lib/actions/compliance'
 import { getProfileScope, CATEGORY_LABELS } from '@/lib/compliance-utils'
 import { ComplianceTable } from '@/components/compliance/ComplianceTable'
 import { RAGBadge } from '@/components/compliance/RAGBadge'
+import { ExportActions } from '@/components/reports/ExportActions'
+import { canExport } from '@/lib/exports/csv'
 import { Button } from '@/components/ui/button'
 import { ShieldCheck, Plus } from 'lucide-react'
 import type { RAGStatus } from '@/lib/supabase/types'
@@ -67,6 +69,13 @@ export default async function CompliancePage({
   const { data: sites } = await supabase.from('sites').select('id, name').eq('is_active', true).order('name')
 
   const canManage = ['ast_lead', 'safety_officer'].includes(profile.role)
+  const allowExport = canExport(profile.role)
+  const exportParams = new URLSearchParams()
+  if (params.site) exportParams.set('site', params.site)
+  if (params.category) exportParams.set('category', params.category)
+  const complianceCsvHref = exportParams.toString()
+    ? `/api/exports/compliance?${exportParams.toString()}`
+    : '/api/exports/compliance'
   const showSiteColumn = profile.role !== 'responsible_person'
   const showSiteFilter = showSiteColumn && (sites ?? []).length > 1
   const showCategoryFilter = availableCategories.length > 1
@@ -74,7 +83,7 @@ export default async function CompliancePage({
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
             <ShieldCheck className="w-6 h-6 text-purple-600" />
@@ -82,14 +91,19 @@ export default async function CompliancePage({
           </h1>
           <p className="text-gray-500 text-sm mt-1">Track all legal and operational obligations</p>
         </div>
-        {canManage && (
-          <Link href="/compliance/new">
-            <Button className="bg-purple-700 hover:bg-purple-800 flex items-center gap-2">
-              <Plus className="w-4 h-4" />
-              Add obligation
-            </Button>
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          {allowExport && (
+            <ExportActions csvHref={complianceCsvHref} csvLabel="Export CSV" />
+          )}
+          {canManage && (
+            <Link href="/compliance/new">
+              <Button className="bg-purple-700 hover:bg-purple-800 flex items-center gap-2 h-9">
+                <Plus className="w-4 h-4" />
+                Add obligation
+              </Button>
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* RAG summary */}

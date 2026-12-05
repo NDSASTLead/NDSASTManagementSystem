@@ -29,8 +29,8 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  // Public routes — no auth needed
-  const publicPaths = ['/login', '/report', '/auth']
+  // Public routes — no user session needed (cron routes authenticate via CRON_SECRET)
+  const publicPaths = ['/login', '/report', '/auth', '/api/cron']
   const isPublic = publicPaths.some(p => pathname.startsWith(p))
 
   if (!user && !isPublic) {
